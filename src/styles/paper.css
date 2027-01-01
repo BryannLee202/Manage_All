@@ -246,11 +246,18 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--card);
   border: 1.5px solid var(--ink-soft);
   border-radius: var(--radius-pill);
   padding: 3px;
   box-shadow: 0 2px 0 var(--paper-edge);
+}
+
+.pill-switch::-webkit-scrollbar {
+  display: none;
 }
 
 .pill-switch-item {
@@ -270,6 +277,13 @@ textarea {
 .pill-switch-item.active {
   background: var(--primary);
   color: #ffffff;
+}
+
+@media (max-width: 520px) {
+  .pill-switch-item {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
 }
 
 /* Semantic Pastel Tags */
