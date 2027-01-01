@@ -4,10 +4,13 @@ import {
   Briefcase,
   CalendarDays,
   CheckSquare,
+  Home,
   Plus,
   Sun,
 } from 'lucide-react';
 import { CalendarView } from './components/CalendarView';
+import { TichTacMascot } from './components/LandingMascot';
+import { LandingPage } from './components/LandingPage';
 import { ShiftModal } from './components/ShiftModal';
 import { StatsView } from './components/StatsView';
 import { TaskModal } from './components/TaskModal';
@@ -25,8 +28,15 @@ import {
 import { addDays, formatShortDate, getTodayKey, isTaskOverdue } from './utils/date';
 import { createSampleData, generateId, loadAppData, saveAppData } from './utils/storage';
 
+type ViewMode = 'landing' | 'app';
+
+function getInitialModeFromHash(): ViewMode {
+  return window.location.hash.startsWith('#app') ? 'app' : 'landing';
+}
+
 export function App() {
   const [data, setData] = useState<AppDataState>(() => loadAppData());
+  const [viewMode, setViewMode] = useState<ViewMode>(() => getInitialModeFromHash());
   const [activeTab, setActiveTab] = useState<MainTab>('today');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -41,6 +51,33 @@ export function App() {
   useEffect(() => {
     saveAppData(data);
   }, [data]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash.startsWith('#app')) {
+        setViewMode('app');
+      } else if (window.location.hash === '' || window.location.hash === '#landing') {
+        setViewMode('landing');
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const enterApp = (initialTab: MainTab = 'today') => {
+    setActiveTab(initialTab);
+    setViewMode('app');
+    if (!window.location.hash.startsWith('#app')) {
+      window.history.pushState(null, '', '#app');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const returnToLanding = () => {
+    setViewMode('landing');
+    window.history.pushState(null, '', window.location.pathname);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -124,7 +161,6 @@ export function App() {
           : t
       );
 
-      // If completing a repeating task, auto-spawn next occurrence
       if (nextCompleted && target.repeatRule !== 'none') {
         let nextDate = addDays(target.date, 1);
         if (target.repeatRule === 'weekly') {
@@ -256,6 +292,10 @@ export function App() {
     showToast('Đã khôi phục dữ liệu mẫu.');
   };
 
+  if (viewMode === 'landing') {
+    return <LandingPage onEnterApp={enterApp} />;
+  }
+
   const urgentCount = data.tasks.filter(
     (t) => !t.completed && (t.date === getTodayKey() || isTaskOverdue(t.date, t.dueTime, t.completed))
   ).length;
@@ -273,17 +313,29 @@ export function App() {
       {/* Sticky Frosted Header */}
       <header className="app-header">
         <div className="app-header-inner">
-          <a
-            href="#top"
-            className="brand-mark"
-            onClick={(e) => {
-              e.preventDefault();
-              setActiveTab('today');
-            }}
-          >
-            <img src="/icon.svg" alt="ManageAll" width={34} height={34} />
-            <span>ManageAll</span>
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <a
+              href="/"
+              className="brand-mark"
+              title="Về trang giới thiệu"
+              onClick={(e) => {
+                e.preventDefault();
+                returnToLanding();
+              }}
+            >
+              <TichTacMascot size={36} />
+              <span>ManageAll</span>
+            </a>
+
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm hide-xs"
+              style={{ height: 32, padding: '0 12px', fontSize: '0.82rem' }}
+              onClick={returnToLanding}
+            >
+              <Home size={14} /> Giới thiệu
+            </button>
+          </div>
 
           <nav className="desktop-nav pill-switch" aria-label="Điều hướng chính">
             {navItems.map((item) => (

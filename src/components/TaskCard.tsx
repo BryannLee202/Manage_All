@@ -70,44 +70,81 @@ export function TaskCard({
         background: overdue ? '#fff8f4' : 'var(--card)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        <button
-          type="button"
-          aria-label={task.completed ? 'Đánh dấu chưa xong' : 'Đánh dấu hoàn thành'}
-          className={`paper-check ${task.completed ? 'checked' : ''}`}
-          onClick={() => onToggleTask(task.id)}
-          style={{ marginTop: 2 }}
-        >
-          {task.completed && <Check size={15} strokeWidth={3} />}
-        </button>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, flex: 1, minWidth: 0 }}>
+            <button
+              type="button"
+              aria-label={task.completed ? 'Đánh dấu chưa xong' : 'Đánh dấu hoàn thành'}
+              className={`paper-check ${task.completed ? 'checked' : ''}`}
+              onClick={() => onToggleTask(task.id)}
+              style={{ marginTop: 1 }}
+            >
+              {task.completed && <Check size={15} strokeWidth={3} />}
+            </button>
 
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-            <span className={`tag-pill ${cat.tagClass}`}>{cat.label}</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+              <span className={`tag-pill ${cat.tagClass}`}>{cat.label}</span>
 
-            {overdue && (
-              <span className="tag-pill tag-peach">
-                <AlertTriangle size={12} /> Trễ hạn
-              </span>
-            )}
+              {overdue && (
+                <span className="tag-pill tag-peach">
+                  <AlertTriangle size={12} /> Trễ hạn
+                </span>
+              )}
 
-            {task.priority === 'high' && !task.completed && !overdue && (
-              <span className="tag-pill tag-peach">Ưu tiên cao</span>
-            )}
+              {task.priority === 'high' && !task.completed && !overdue && (
+                <span className="tag-pill tag-peach">Ưu tiên cao</span>
+              )}
 
-            {totalSubs > 0 && (
-              <span className={`tag-pill ${doneSubs === totalSubs ? 'tag-teal' : 'tag-paper'}`}>
-                Việc nhỏ {doneSubs}/{totalSubs}
-              </span>
-            )}
+              {totalSubs > 0 && (
+                <span className={`tag-pill ${doneSubs === totalSubs ? 'tag-teal' : 'tag-paper'}`}>
+                  Việc nhỏ {doneSubs}/{totalSubs}
+                </span>
+              )}
 
-            {task.repeatRule !== 'none' && (
-              <span className="tag-pill tag-paper">
-                <Repeat size={11} /> {REPEAT_LABELS[task.repeatRule]}
-              </span>
-            )}
+              {task.repeatRule !== 'none' && (
+                <span className="tag-pill tag-paper">
+                  <Repeat size={11} /> {REPEAT_LABELS[task.repeatRule]}
+                </span>
+              )}
+            </div>
           </div>
 
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => onEdit(task)}
+              title="Sửa công việc"
+              style={{ width: 32, height: 32, padding: 0 }}
+            >
+              <Edit3 size={14} />
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => onDelete(task.id)}
+              title="Xóa công việc"
+              style={{ width: 32, height: 32, padding: 0, color: 'var(--peach-ink)' }}
+            >
+              <Trash2 size={14} />
+            </button>
+            <button
+              type="button"
+              className="chevron-circle"
+              aria-label="Mở chi tiết & chia việc nhỏ"
+              onClick={() => setExpanded((v) => !v)}
+              style={{
+                cursor: 'pointer',
+                transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              }}
+            >
+              <ChevronDown size={16} />
+            </button>
+          </div>
+        </div>
+
+        <div style={{ paddingLeft: 34 }}>
           <div
             style={{
               fontFamily: 'var(--font-display)',
@@ -127,7 +164,7 @@ export function TaskCard({
               flexWrap: 'wrap',
               alignItems: 'center',
               gap: 12,
-              marginTop: 6,
+              marginTop: 4,
               fontSize: '0.86rem',
               color: overdue ? 'var(--peach-ink)' : 'var(--muted)',
               fontWeight: 600,
@@ -142,39 +179,6 @@ export function TaskCard({
               </span>
             )}
           </div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => onEdit(task)}
-            title="Sửa công việc"
-            style={{ width: 34, padding: 0 }}
-          >
-            <Edit3 size={15} />
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() => onDelete(task.id)}
-            title="Xóa công việc"
-            style={{ width: 34, padding: 0, color: 'var(--peach-ink)' }}
-          >
-            <Trash2 size={15} />
-          </button>
-          <button
-            type="button"
-            className="chevron-circle"
-            aria-label="Mở chi tiết & chia việc nhỏ"
-            onClick={() => setExpanded((v) => !v)}
-            style={{
-              cursor: 'pointer',
-              transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
-            }}
-          >
-            <ChevronDown size={16} />
-          </button>
         </div>
       </div>
 
