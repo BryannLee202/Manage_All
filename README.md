@@ -9,7 +9,8 @@
 - **Phân chia công việc chi tiết:** Ghi chú đầy đủ, phân loại (*Học tập*, *Đi làm*, *Cá nhân*, *Gấp*), đặt mức ưu tiên, chia nhỏ thành checklist việc con (`x/y`) và tự động lặp lại định kỳ.
 - **Chấm công 1 chạm & Tự tính giờ/lương:** Chọn ca mẫu (*Ca sáng*, *Ca chiều*, *Ca tối*, *Full-time*) rồi ấn trực tiếp vào ngày làm trên lịch để hệ thống tự cộng tổng ngày, tổng giờ và ước tính thu nhập theo Tuần / Tháng / Năm.
 - **Web & Mobile PWA:** Tương thích màn hình máy tính và điện thoại (có thanh điều hướng dưới đáy màn hình và `manifest.json` để cài ra màn hình chính).
-- **Sao lưu an toàn:** Tự động lưu trên thiết bị (`localStorage`), hỗ trợ xuất và nhập file `.json`.
+- **Trang giới thiệu tương tác (Sunlit Matcha Landing Page):** Khung điện thoại demo tương tác sống ngay trên trang chủ, linh vật cú nhỏ Tích Tắc và chuyển đổi song ngữ `VI | EN`.
+- **Lưu trữ tự động:** Mọi công việc và ca làm được lưu tức thì trên thiết bị (`localStorage`).
 
 ## Công nghệ sử dụng
 

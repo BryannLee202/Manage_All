@@ -1,26 +1,21 @@
-import { useRef, useState } from 'react';
-import { Download, RotateCcw, Save, Upload } from 'lucide-react';
+import { useState } from 'react';
+import { Save } from 'lucide-react';
 import { AppDataState, AppSettings } from '../types/app';
 import { getTodayKey, isTaskOverdue } from '../utils/date';
 
 interface StatsViewProps {
   data: AppDataState;
   onUpdateSettings: (settings: AppSettings) => void;
-  onImportData: (imported: AppDataState) => void;
-  onResetSample: () => void;
 }
 
 export function StatsView({
   data,
   onUpdateSettings,
-  onImportData,
-  onResetSample,
 }: StatsViewProps) {
   const [userName, setUserName] = useState(data.settings.userName);
   const [hourlyRate, setHourlyRate] = useState(String(data.settings.defaultHourlyRate));
   const [targetHours, setTargetHours] = useState(String(data.settings.monthlyTargetHours));
   const [savedNotice, setSavedNotice] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const todayKey = getTodayKey();
   const monthPrefix = todayKey.slice(0, 7);
@@ -46,34 +41,6 @@ export function StatsView({
     });
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2500);
-  };
-
-  const handleExport = () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `manage-all-backup-${todayKey}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result)) as AppDataState;
-        if (Array.isArray(parsed.tasks) && Array.isArray(parsed.shifts)) {
-          onImportData(parsed);
-        }
-      } catch {
-        alert('File sao lưu không đúng định dạng JSON.');
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
   };
 
   return (
@@ -189,37 +156,6 @@ export function StatsView({
             )}
           </div>
         </form>
-      </section>
-
-      {/* Backup & Restore */}
-      <section className="paper-card" style={{ padding: '20px 22px' }}>
-        <h2 style={{ fontSize: '1.28rem', marginBottom: 8 }}>Sao lưu & Đồng bộ dữ liệu</h2>
-        <p style={{ margin: '0 0 14px', fontSize: '0.92rem', color: 'var(--muted)' }}>
-          Dữ liệu được lưu tự động trên trình duyệt. Bạn có thể tải file JSON về máy để chuyển sang điện thoại hoặc máy tính khác.
-        </p>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-          <button type="button" className="btn btn-secondary" onClick={handleExport}>
-            <Download size={16} /> Xuất file sao lưu (.json)
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Upload size={16} /> Nhập từ file sao lưu
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json"
-            style={{ display: 'none' }}
-            onChange={handleImportFile}
-          />
-          <button type="button" className="btn btn-danger" onClick={onResetSample}>
-            <RotateCcw size={16} /> Khôi phục dữ liệu mẫu
-          </button>
-        </div>
       </section>
     </div>
   );

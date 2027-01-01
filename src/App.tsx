@@ -26,7 +26,7 @@ import {
   WorkShift,
 } from './types/app';
 import { addDays, formatShortDate, getTodayKey, isTaskOverdue } from './utils/date';
-import { createSampleData, generateId, loadAppData, saveAppData } from './utils/storage';
+import { generateId, loadAppData, saveAppData } from './utils/storage';
 
 type ViewMode = 'landing' | 'app';
 
@@ -281,17 +281,6 @@ export function App() {
     setData((prev) => ({ ...prev, settings }));
   };
 
-  const handleImportData = (imported: AppDataState) => {
-    setData(imported);
-    showToast('Đã khôi phục dữ liệu từ file sao lưu!');
-  };
-
-  const handleResetSample = () => {
-    const fresh = createSampleData();
-    setData(fresh);
-    showToast('Đã khôi phục dữ liệu mẫu.');
-  };
-
   if (viewMode === 'landing') {
     return <LandingPage onEnterApp={enterApp} />;
   }
@@ -427,8 +416,6 @@ export function App() {
           <StatsView
             data={data}
             onUpdateSettings={handleUpdateSettings}
-            onImportData={handleImportData}
-            onResetSample={handleResetSample}
           />
         )}
       </main>
