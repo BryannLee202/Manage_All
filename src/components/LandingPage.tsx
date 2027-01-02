@@ -1,27 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
-  BarChart3,
+  ArrowDown,
   Briefcase,
-  CalendarDays,
   Check,
-  CheckCircle2,
   CheckSquare,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
+  Clock,
   Sparkles,
-  Sun,
-  X,
-  Zap,
 } from 'lucide-react';
 import { MainTab } from '../types/app';
 import { LANDING_COPY, LandingLang } from '../utils/landingCopy';
 import {
-  CharmCheckStamp,
-  CharmClockBadge,
-  CharmStarPin,
-  ScenicStudyBackdrop,
+  HeroScallopWave,
+  OrganicSectionWave,
+  SubtleGeometricBackdrop,
   TichTacMascot,
 } from './LandingMascot';
 
@@ -29,113 +20,41 @@ interface LandingPageProps {
   onEnterApp: (initialTab?: MainTab) => void;
 }
 
-const SECTION_IDS = ['gioi-thieu', 'xem-app', 'cau-chuyen', 'hoi-dap', 'bat-dau'] as const;
-
 export function LandingPage({ onEnterApp }: LandingPageProps) {
   const [lang, setLang] = useState<LandingLang>('vi');
-  const [activeSection, setActiveSection] = useState<string>('gioi-thieu');
-  const [openFaq, setOpenFaq] = useState<number>(0);
-  const [activeSlide, setActiveSlide] = useState<number>(0);
 
-  // Interactive Live Hero Phone State
+  // Interactive Golden Phone 1 (Checklist)
+  const [demoDoneIds, setDemoDoneIds] = useState<Record<number, boolean>>({
+    1: true,
+    2: false,
+    3: false,
+  });
+
+  // Interactive Golden Phone 2 (1-Tap Shift Tracker)
   const [demoShifts, setDemoShifts] = useState<Record<string, boolean>>({
     T2: true,
     T3: false,
-    T4: false,
-    T5: true,
-    T6: false,
+    T4: true,
+    T5: false,
+    T6: true,
     T7: true,
     CN: false,
   });
-  const [demoTasks, setDemoTasks] = useState([
-    { id: 1, vi: 'Nộp báo cáo Thiết kế mạng (23:59)', en: 'Submit Network Design Report (23:59)', done: false },
-    { id: 2, vi: 'Ôn nhanh 5 câu trắc nghiệm tối', en: 'Review 5 evening quiz questions', done: true },
-  ]);
-  const [mascotMood, setMascotMood] = useState<'default' | 'task' | 'shift'>('default');
 
-  // Floating Assistant Helper State
-  const [helperOpen, setHelperOpen] = useState(false);
-  const [helperAnswer, setHelperAnswer] = useState<string | null>(null);
-
-  const trackRef = useRef<HTMLDivElement>(null);
   const t = LANDING_COPY[lang];
 
-  useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => Boolean(el)
-    );
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -45% 0px', threshold: [0.15, 0.4, 0.7] }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollToSection = (id: string) => {
+  const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const scrollToSlide = (idx: number) => {
-    const total = t.showcase.slides.length;
-    const clamped = (idx + total) % total;
-    setActiveSlide(clamped);
-    const track = trackRef.current;
-    if (!track) return;
-    const cardWidth = 276; // 258px + 18px gap
-    track.scrollTo({ left: clamped * cardWidth, behavior: 'smooth' });
-  };
-
-  const handleTrackScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const idx = Math.round(track.scrollLeft / 276);
-    if (idx >= 0 && idx < t.showcase.slides.length && idx !== activeSlide) {
-      setActiveSlide(idx);
-    }
-  };
-
-  const toggleDemoDay = (dayKey: string) => {
-    setDemoShifts((prev) => ({ ...prev, [dayKey]: !prev[dayKey] }));
-    setMascotMood('shift');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const toggleDemoTask = (id: number) => {
-    setDemoTasks((prev) => prev.map((item) => (item.id === id ? { ...item, done: !item.done } : item)));
-    setMascotMood('task');
+    setDemoDoneIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const activeShiftDays = Object.values(demoShifts).filter(Boolean).length;
-  const activeShiftHours = activeShiftDays * 4;
-  const doneTaskCount = demoTasks.filter((x) => x.done).length;
-
-  const mascotSpeech =
-    mascotMood === 'task'
-      ? t.hero.mascotTaskReact
-      : mascotMood === 'shift'
-        ? t.hero.mascotShiftReact
-        : t.hero.mascotDefault;
-
-  const railItems = [
-    { id: 'gioi-thieu', label: t.rail.hero },
-    { id: 'xem-app', label: t.rail.showcase },
-    { id: 'cau-chuyen', label: t.rail.story },
-    { id: 'hoi-dap', label: t.rail.faq },
-    { id: 'bat-dau', label: t.rail.start },
-  ];
+  const toggleDemoShift = (day: string) => {
+    setDemoShifts((prev) => ({ ...prev, [day]: !prev[day] }));
+  };
 
   const weekdaysOrder = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
   const weekdaysEn: Record<string, string> = {
@@ -148,727 +67,555 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
     CN: 'S',
   };
 
+  const shiftDaysCount = Object.values(demoShifts).filter(Boolean).length;
+  const shiftHoursCount = shiftDaysCount * 4;
+  const shiftPayK = shiftHoursCount * 30;
+  const doneCount = Object.values(demoDoneIds).filter(Boolean).length;
+
   return (
-    <div className="landing-wrap">
-      <ScenicStudyBackdrop />
+    <div className="storybook-landing">
+      {/* =========================================================
+          SECTION 1: TRANSPARENT HEADER + FULL-BLEED PANORAMIC HERO
+          ========================================================= */}
+      <section id="trang-chu" className="sb-hero-wrapper">
+        <img
+          src="/illustrations/hero-panorama.jpg"
+          alt=""
+          className="sb-hero-bg-art"
+        />
+        <div className="sb-hero-sky-veil" />
 
-      {/* Sticky Header */}
-      <header className="app-header">
-        <div className="app-header-inner">
-          <a
-            href="#gioi-thieu"
-            className="brand-mark"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('gioi-thieu');
-            }}
-          >
-            <TichTacMascot size={38} />
-            <span>ManageAll</span>
-          </a>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div className="pill-switch" role="group" aria-label="Ngôn ngữ / Language">
-              <button
-                type="button"
-                className={`pill-switch-item ${lang === 'vi' ? 'active' : ''}`}
-                style={{ padding: '5px 12px', fontSize: '0.84rem' }}
-                onClick={() => {
-                  setLang('vi');
-                  setHelperAnswer(null);
-                }}
-              >
-                VI
-              </button>
-              <button
-                type="button"
-                className={`pill-switch-item ${lang === 'en' ? 'active' : ''}`}
-                style={{ padding: '5px 12px', fontSize: '0.84rem' }}
-                onClick={() => {
-                  setLang('en');
-                  setHelperAnswer(null);
-                }}
-              >
-                EN
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="btn btn-primary btn-sm btn-sheen"
-              onClick={() => onEnterApp('today')}
+        <div className="sb-container">
+          {/* Transparent Overlay Header */}
+          <header className="sb-nav">
+            <a
+              href="#trang-chu"
+              className="sb-brand"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollTo('trang-chu');
+              }}
             >
-              <Zap size={16} className="hide-xs" />
-              <span>{t.headerCta}</span>
-            </button>
-          </div>
-        </div>
-      </header>
+              <TichTacMascot size={40} />
+              <span>ManageAll</span>
+            </a>
 
-      {/* Right Notebook Index Rail */}
-      <nav className="side-rail" aria-label="Mục lục trang giới thiệu">
-        {railItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`side-rail-btn ${activeSection === item.id ? 'active' : ''}`}
-            onClick={() => scrollToSection(item.id)}
-            aria-label={item.label}
-          >
-            <span className="side-rail-tick" />
-            <span className="side-rail-tooltip">{item.label}</span>
-          </button>
-        ))}
-      </nav>
+            <nav className="sb-nav-links" aria-label="Điều hướng trang chủ">
+              <a
+                href="#trang-chu"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('trang-chu');
+                }}
+              >
+                {t.nav.home}
+              </a>
+              <a
+                href="#kham-pha"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('kham-pha');
+                }}
+              >
+                {t.nav.explore}
+              </a>
+              <a
+                href="#tinh-nang"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('tinh-nang');
+                }}
+              >
+                {t.nav.features}
+              </a>
+              <a
+                href="#thong-ke"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('thong-ke');
+                }}
+              >
+                {t.nav.stats}
+              </a>
+            </nav>
 
-      {/* Main Container */}
-      <div className="landing-container">
-        {/* 1. HERO SECTION */}
-        <section id="gioi-thieu" className="landing-hero">
-          <div>
-            <div className="hero-eyebrow">
-              <Sparkles size={15} />
-              <span>{t.hero.eyebrow}</span>
-            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div className="sb-lang-toggle" role="group" aria-label="Language">
+                <button
+                  type="button"
+                  className={`sb-lang-btn ${lang === 'vi' ? 'active' : ''}`}
+                  onClick={() => setLang('vi')}
+                >
+                  VI
+                </button>
+                <button
+                  type="button"
+                  className={`sb-lang-btn ${lang === 'en' ? 'active' : ''}`}
+                  onClick={() => setLang('en')}
+                >
+                  EN
+                </button>
+              </div>
 
-            <h1 className="hero-title">
-              {t.hero.titleLine1}
-              <br />
-              {t.hero.titleLine2}
-              <span className="accent-line">{t.hero.titleAccent}</span>
-            </h1>
-
-            <p className="hero-lead">{t.hero.lead}</p>
-
-            <div className="hero-cta-row">
               <button
                 type="button"
-                className="btn btn-primary btn-lg btn-sheen"
+                className="btn btn-primary btn-sm"
                 onClick={() => onEnterApp('today')}
               >
-                <Zap size={19} />
-                <span>{t.hero.primaryCta}</span>
+                {t.nav.cta}
               </button>
+            </div>
+          </header>
+
+          {/* Hero Two-Column Content */}
+          <div className="sb-hero-grid">
+            <div className="sb-hero-copy">
+              <h1 className="sb-hero-h1">
+                <span className="sb-green-pill">{t.hero.pill1}</span>
+                <br />
+                {t.hero.connector}{' '}
+                <span className="sb-green-pill">{t.hero.pill2}</span>
+                <br />
+                {t.hero.tail}
+              </h1>
+
+              <p className="sb-hero-sub">{t.hero.sub}</p>
+
               <button
                 type="button"
-                className="btn btn-secondary btn-lg"
-                onClick={() => scrollToSection('xem-app')}
+                className="btn btn-primary btn-lg"
+                onClick={() => onEnterApp('today')}
               >
-                <Eye size={19} />
-                <span>{t.hero.secondaryCta}</span>
+                {t.hero.cta}
               </button>
             </div>
 
-            <div className="hero-trust-strip">
-              <span className="trust-chip">
-                <CheckCircle2 size={14} color="var(--primary-ink)" /> {t.hero.trust1}
-              </span>
-              <span className="trust-chip">
-                <CheckCircle2 size={14} color="var(--primary-ink)" /> {t.hero.trust2}
-              </span>
-              <span className="trust-chip">
-                <CheckCircle2 size={14} color="var(--primary-ink)" /> {t.hero.trust3}
-              </span>
+            {/* Right Column: Floating Speech Bubbles around Flying Characters */}
+            <div className="sb-hero-bubbles" aria-hidden="true">
+              <div className="sb-speech-pill sb-bubble-1">{t.hero.bubbles[0]}</div>
+              <div className="sb-speech-pill sb-bubble-2">{t.hero.bubbles[1]}</div>
+              <div className="sb-speech-pill sb-bubble-3">{t.hero.bubbles[2]}</div>
+              <div className="sb-speech-pill sb-bubble-4">{t.hero.bubbles[3]}</div>
             </div>
           </div>
+        </div>
 
-          {/* Interactive Phone + Mascot Sticky-Note Stage */}
-          <div className="hero-stage">
-            {/* Overlapping Sticky-Note Mascot Speech */}
-            <div className="mascot-note-bubble">
-              <span className="washi-tape" />
-              <TichTacMascot size={42} />
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: '0.84rem',
-                  fontWeight: 700,
-                  color: 'var(--ink)',
-                  lineHeight: 1.45,
-                }}
-              >
-                {mascotSpeech}
-              </p>
-            </div>
+        {/* Centered Scroll Down Button */}
+        <a
+          href="#kham-pha"
+          className="sb-scroll-cue"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo('kham-pha');
+          }}
+        >
+          <span className="sb-scroll-circle">
+            <ArrowDown size={18} />
+          </span>
+          <span>{t.hero.scrollLabel}</span>
+        </a>
 
-            {/* Floating Stationery Charms */}
-            <div className="floating-charm charm-1">
-              <CharmStarPin />
-            </div>
-            <div className="floating-charm charm-2">
-              <CharmClockBadge />
-            </div>
-            <div className="floating-charm charm-3">
-              <CharmCheckStamp />
-            </div>
+        {/* Organic Scalloped Cloud Wave into Section 2 (#F7F8F6) */}
+        <HeroScallopWave fill="#F7F8F6" />
+      </section>
 
-            {/* Live Interactive Phone Frame */}
-            <div className="hero-phone" aria-label="Bản xem trước tương tác trực tiếp">
-              <div className="hero-phone-notch" />
+      {/* =========================================================
+          SECTION 2: 4 TILTED SHOWCASE CARDS (#F7F8F6 + GEO LINES)
+          ========================================================= */}
+      <section id="kham-pha" className="sb-showcase-section">
+        <SubtleGeometricBackdrop />
 
-              <div className="hero-phone-screen">
-                {/* Top Filter/Progress Chips */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
-                  <div
-                    className="paper-card-sm"
-                    style={{
-                      padding: '5px 6px',
-                      textAlign: 'center',
-                      background: 'var(--teal-wash)',
-                      borderColor: 'var(--primary-edge)',
-                    }}
-                  >
-                    <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--primary-ink)' }}>
-                      {t.phone.chipStudy} {doneTaskCount}/{demoTasks.length}
-                    </div>
-                  </div>
-                  <div
-                    className="paper-card-sm"
-                    style={{ padding: '5px 6px', textAlign: 'center', background: 'var(--honey-wash)' }}
-                  >
-                    <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--honey-ink)' }}>
-                      {t.phone.chipWork} {activeShiftDays}d
-                    </div>
-                  </div>
-                  <div
-                    className="paper-card-sm"
-                    style={{ padding: '5px 6px', textAlign: 'center', background: 'var(--peach-wash)' }}
-                  >
-                    <div style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--peach-ink)' }}>
-                      {t.phone.chipUrgent} {demoTasks.length - doneTaskCount}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Mini Sunlit Banner Card */}
-                <div
-                  style={{
-                    background: 'linear-gradient(135deg, #2f9e66 0%, #237a4e 100%)',
-                    color: '#ffffff',
-                    borderRadius: 16,
-                    border: '1.8px solid var(--ink-soft)',
-                    padding: '10px 12px',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.88rem' }}>
-                      {t.phone.bannerTitle}
-                    </span>
-                    <span
-                      style={{
-                        background: 'rgba(255,255,255,0.2)',
-                        padding: '2px 8px',
-                        borderRadius: 99,
-                        fontSize: '0.72rem',
-                        fontWeight: 800,
-                      }}
-                    >
-                      {activeShiftHours}h · {(activeShiftHours * 30).toLocaleString('vi-VN')}k
-                    </span>
-                  </div>
-                  <div style={{ fontSize: '0.73rem', opacity: 0.92, marginTop: 2 }}>{t.phone.bannerSub}</div>
-                </div>
-
-                {/* Interactive 1-Tap Shift Week Picker */}
-                <div
-                  className="paper-card-sm"
-                  style={{ padding: '9px 10px', background: '#fffcf5' }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: 4,
-                    }}
-                  >
-                    <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink)' }}>
-                      {t.phone.quickShiftTitle}
-                    </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--primary-ink)' }}>
-                      {activeShiftDays} {lang === 'vi' ? 'ngày' : 'days'}
-                    </span>
-                  </div>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--muted)', marginBottom: 6 }}>
-                    {t.phone.quickShiftHint}
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
-                    {weekdaysOrder.map((dKey) => {
-                      const active = demoShifts[dKey];
-                      return (
-                        <button
-                          key={dKey}
-                          type="button"
-                          onClick={() => toggleDemoDay(dKey)}
-                          style={{
-                            padding: '5px 0',
-                            borderRadius: 9,
-                            border: active ? '1.5px solid var(--primary-edge)' : '1.5px solid rgba(77,59,44,0.28)',
-                            background: active ? 'var(--primary)' : '#fff',
-                            color: active ? '#fff' : 'var(--ink)',
-                            fontFamily: 'var(--font-display)',
-                            fontWeight: 800,
-                            fontSize: '0.7rem',
-                            cursor: 'pointer',
-                          }}
-                        >
-                          {lang === 'vi' ? dKey : weekdaysEn[dKey]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Interactive Mini Task Checklist */}
-                <div
-                  className="paper-card-sm"
-                  style={{ padding: '9px 10px', display: 'flex', flexDirection: 'column', gap: 6 }}
-                >
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--ink)' }}>
-                    {t.phone.tasksTitle}
-                  </div>
-                  {demoTasks.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => toggleDemoTask(item.id)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        background: item.done ? 'var(--teal-wash)' : '#ffffff',
-                        border: '1.5px solid rgba(77,59,44,0.22)',
-                        borderRadius: 11,
-                        padding: '6px 8px',
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                      }}
-                    >
-                      <span
-                        className={`paper-check ${item.done ? 'checked' : ''}`}
-                        style={{ width: 18, height: 18, minWidth: 18, borderRadius: 6 }}
-                      >
-                        {item.done && <Check size={11} strokeWidth={3} />}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '0.74rem',
-                          fontWeight: 700,
-                          color: item.done ? 'var(--muted)' : 'var(--ink)',
-                          textDecoration: item.done ? 'line-through' : 'none',
-                        }}
-                      >
-                        {lang === 'vi' ? item.vi : item.en}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Phone Bottom Mini Dock + Direct Launch */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    background: '#fffaf0',
-                    border: '1.5px solid var(--ink-soft)',
-                    borderRadius: 16,
-                    padding: '6px 10px',
-                  }}
-                >
-                  <div style={{ display: 'flex', gap: 9, color: 'var(--primary-ink)' }}>
-                    <Sun size={15} />
-                    <CalendarDays size={15} />
-                    <CheckSquare size={15} />
-                    <Briefcase size={15} />
-                    <BarChart3 size={15} />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onEnterApp('today')}
-                    style={{
-                      border: 'none',
-                      background: 'transparent',
-                      color: 'var(--primary-ink)',
-                      fontFamily: 'var(--font-display)',
-                      fontWeight: 800,
-                      fontSize: '0.74rem',
-                      cursor: 'pointer',
-                      padding: 0,
-                    }}
-                  >
-                    {t.phone.openRealApp}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. HORIZONTAL FEATURE SHOWCASE CAROUSEL */}
-        <section id="xem-app" className="landing-section">
-          <div className="section-head">
+        <div className="sb-container">
+          <div className="sb-section-header">
+            <span className="sb-pill-eyebrow">
+              <Sparkles size={14} /> {t.showcase.eyebrow}
+            </span>
             <h2>{t.showcase.heading}</h2>
             <p>{t.showcase.sub}</p>
           </div>
 
-          <div className="paper-card showcase-shell">
-            <span className="washi-tape washi-tape-green" />
+          <div className="sb-cards-grid">
+            {t.showcase.cards.map((card) => (
+              <article
+                key={card.id}
+                className="sb-tilt-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onEnterApp(card.targetTab)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onEnterApp(card.targetTab);
+                  }
+                }}
+              >
+                <div className="sb-card-art-wrap">
+                  <img src={card.image} alt={card.title} loading="lazy" />
+                  <span className="sb-card-corner-tag">{card.tag}</span>
+                </div>
 
-            <div
-              ref={trackRef}
-              onScroll={handleTrackScroll}
-              className="showcase-track"
-            >
-              {t.showcase.slides.map((slide) => (
-                <div key={slide.id} className="showcase-item">
+                <div style={{ padding: '0 4px' }}>
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: 6 }}>
+                    {card.title}
+                  </h3>
                   <div
-                    className="mini-device-card"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => onEnterApp(slide.targetTab)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onEnterApp(slide.targetTab);
-                      }
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 7,
+                      fontSize: '0.82rem',
+                      color: 'var(--muted)',
+                      fontWeight: 600,
                     }}
                   >
-                    <div>
-                      <span className={`tag-pill ${slide.badgeTone}`} style={{ marginBottom: 10 }}>
-                        {slide.badge}
-                      </span>
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                        {slide.previewLines.map((line, i) => (
-                          <div
-                            key={i}
-                            style={{
-                              background:
-                                line.tone === 'peach'
-                                  ? '#fff1ea'
-                                  : line.tone === 'honey'
-                                    ? '#fff9e6'
-                                    : line.tone === 'teal'
-                                      ? '#ebf8f0'
-                                      : '#ffffff',
-                              border: '1.5px solid rgba(77,59,44,0.24)',
-                              borderRadius: 12,
-                              padding: '8px 10px',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              gap: 2,
-                            }}
-                          >
-                            <span
-                              style={{
-                                fontSize: '0.8rem',
-                                fontWeight: 700,
-                                color: 'var(--ink)',
-                                textDecoration: line.done ? 'line-through' : 'none',
-                              }}
-                            >
-                              {line.label}
-                            </span>
-                            <span
-                              style={{
-                                fontSize: '0.72rem',
-                                fontWeight: 800,
-                                color:
-                                  line.tone === 'peach'
-                                    ? 'var(--peach-ink)'
-                                    : line.tone === 'honey'
-                                      ? 'var(--honey-ink)'
-                                      : 'var(--primary-ink)',
-                              }}
-                            >
-                              {line.meta}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontWeight: 800,
-                        fontSize: '0.84rem',
-                        color: 'var(--primary-ink)',
-                      }}
-                    >
-                      {t.showcase.tryBtn} →
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 style={{ fontSize: '1.12rem', marginBottom: 4 }}>{slide.title}</h3>
-                    <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.5 }}>
-                      {slide.caption}
-                    </p>
+                    <TichTacMascot size={20} />
+                    <span>{card.subtitle}</span>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="carousel-controls">
-              <button
-                type="button"
-                className="circle-nav-btn"
-                onClick={() => scrollToSlide(activeSlide - 1)}
-                aria-label="Trước"
-              >
-                <ChevronLeft size={18} />
-              </button>
-
-              <div className="carousel-dots">
-                {t.showcase.slides.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className={`carousel-dot ${activeSlide === idx ? 'active' : ''}`}
-                    onClick={() => scrollToSlide(idx)}
-                    aria-label={s.title}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="circle-nav-btn"
-                onClick={() => scrollToSlide(activeSlide + 1)}
-                aria-label="Tiếp"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. STORY / VALUE CARDS */}
-        <section id="cau-chuyen" className="landing-section">
-          <div className="section-head">
-            <h2>{t.story.heading}</h2>
-            <p>{t.story.sub}</p>
-          </div>
-
-          <div className="grid-3">
-            {t.story.cards.map((card, i) => (
-              <article
-                key={i}
-                className="paper-card"
-                style={{ padding: '26px 22px', display: 'flex', flexDirection: 'column', gap: 12 }}
-              >
-                <span className={`washi-tape ${i === 1 ? 'washi-tape-green' : ''}`} />
-                <div>
-                  <span className={`tag-pill ${card.tagClass}`}>{card.tag}</span>
-                </div>
-                <h3 style={{ fontSize: '1.24rem', fontWeight: 800 }}>{card.title}</h3>
-                <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.96rem', lineHeight: 1.62 }}>
-                  {card.body}
-                </p>
               </article>
             ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 4. SINGLE-OPEN FAQ ACCORDION */}
-        <section id="hoi-dap" className="landing-section">
-          <div className="section-head">
-            <h2>{t.faq.heading}</h2>
-            <p>{t.faq.sub}</p>
-          </div>
+      <OrganicSectionWave topBg="#F7F8F6" bottomFill="#FFFFFF" />
 
-          <div className="faq-stack">
-            {t.faq.items.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <details
-                  key={idx}
-                  className="paper-details"
-                  open={isOpen}
-                >
-                  <summary
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setOpenFaq((curr) => (curr === idx ? -1 : idx));
-                    }}
-                  >
-                    <span>{item.q}</span>
-                    <span className="chevron-circle">
-                      <ChevronDown size={16} />
-                    </span>
-                  </summary>
-                  {isOpen && (
+      {/* =========================================================
+          SECTION 3: 2 ZIG-ZAG FEATURE BLOCKS WITH GOLDEN PHONES
+          ========================================================= */}
+      <section id="tinh-nang" className="sb-zigzag-section">
+        <div className="sb-container">
+          {/* ZIG-ZAG 1: Text Left | Golden Phone + Study Character Right */}
+          <div className="sb-zigzag-row">
+            <div className="sb-zigzag-copy">
+              <span className="sb-outline-tag">
+                <CheckSquare size={15} color="var(--leaf)" />
+                {t.zigzag1.tag}
+              </span>
+              <h3>{t.zigzag1.heading}</h3>
+              <p>{t.zigzag1.body}</p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => onEnterApp('tasks')}
+              >
+                {t.zigzag1.cta}
+              </button>
+            </div>
+
+            <div className="sb-phone-stage">
+              <div className="sb-phone-with-grass">
+                <div className="sb-golden-phone">
+                  <div className="sb-golden-phone-screen">
                     <div
                       style={{
-                        padding: '0 18px 16px',
-                        color: 'var(--muted)',
-                        fontSize: '0.96rem',
-                        lineHeight: 1.62,
-                        borderTop: '1.5px dashed rgba(77, 59, 44, 0.18)',
-                        paddingTop: 12,
+                        background: 'linear-gradient(135deg, #2EA7E0 0%, #5CA62B 100%)',
+                        borderRadius: 16,
+                        padding: '12px 13px',
+                        color: '#ffffff',
                       }}
                     >
-                      {item.a}
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.86rem' }}>
+                          {t.zigzag1.phoneTitle}
+                        </span>
+                        <span
+                          style={{
+                            background: 'rgba(255,255,255,0.24)',
+                            padding: '2px 8px',
+                            borderRadius: 99,
+                            fontSize: '0.7rem',
+                            fontWeight: 800,
+                          }}
+                        >
+                          {doneCount}/{t.zigzag1.tasks.length}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.72rem', opacity: 0.92, marginTop: 3 }}>
+                        {t.zigzag1.phoneBadge}
+                      </div>
                     </div>
-                  )}
-                </details>
-              );
-            })}
-          </div>
-        </section>
 
-        {/* 5. CLOSING NOTEBOOK CTA */}
-        <section id="bat-dau" className="landing-section">
-          <div
-            className="paper-card"
-            style={{
-              padding: '36px 26px',
-              textAlign: 'center',
-              background: 'linear-gradient(180deg, #fffaf0 0%, #f3e6cb 100%)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: 14,
-            }}
-          >
-            <span className="washi-tape washi-tape-green" />
-            <TichTacMascot size={62} />
-            <span className="tag-pill tag-honey">{t.closing.tag}</span>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', maxWidth: 640 }}>{t.closing.heading}</h2>
-            <p style={{ margin: '0 0 6px', color: 'var(--muted)', maxWidth: 520, fontWeight: 600 }}>
-              {t.closing.sub}
-            </p>
-            <button
-              type="button"
-              className="btn btn-primary btn-lg btn-sheen"
-              onClick={() => onEnterApp('today')}
-            >
-              <Zap size={19} />
-              <span>{t.closing.cta}</span>
-            </button>
-          </div>
-        </section>
-      </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+                      {t.zigzag1.tasks.map((task) => {
+                        const isDone = Boolean(demoDoneIds[task.id]);
+                        return (
+                          <button
+                            key={task.id}
+                            type="button"
+                            onClick={() => toggleDemoTask(task.id)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 9,
+                              padding: '8px 10px',
+                              borderRadius: 13,
+                              border: isDone
+                                ? '1.5px solid rgba(92, 166, 43, 0.45)'
+                                : '1.5px solid rgba(30, 43, 51, 0.1)',
+                              background: isDone ? '#E9F3E6' : '#F7F8F6',
+                              cursor: 'pointer',
+                              textAlign: 'left',
+                            }}
+                          >
+                            <span
+                              className={`paper-check ${isDone ? 'checked' : ''}`}
+                              style={{ width: 20, height: 20, minWidth: 20, borderRadius: 99 }}
+                            >
+                              {isDone && <Check size={12} strokeWidth={3} />}
+                            </span>
+                            <span style={{ flex: 1, minWidth: 0 }}>
+                              <span
+                                style={{
+                                  display: 'block',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 700,
+                                  color: 'var(--ink)',
+                                  textDecoration: isDone ? 'line-through' : 'none',
+                                }}
+                              >
+                                {task.text}
+                              </span>
+                              <span
+                                style={{
+                                  display: 'block',
+                                  fontSize: '0.67rem',
+                                  fontWeight: 700,
+                                  color: isDone ? 'var(--primary-ink)' : 'var(--muted)',
+                                }}
+                              >
+                                {task.meta}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+                <div className="sb-meadow-pedestal" />
+              </div>
 
-      {/* Footer */}
-      <footer className="landing-footer">
-        <div
-          className="landing-container"
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 16,
-          }}
-        >
-          <div>
-            <div className="brand-mark" style={{ fontSize: '1.3rem', marginBottom: 4 }}>
-              <TichTacMascot size={30} />
-              <span>ManageAll</span>
+              <img
+                src="/illustrations/char-study.jpg"
+                alt=""
+                className="sb-side-character"
+                loading="lazy"
+              />
             </div>
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)', fontWeight: 600 }}>
-              {t.footer.tagline}
-            </p>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, fontSize: '0.9rem', fontWeight: 700 }}>
-            {railItems.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.id);
-                }}
-                style={{ color: 'var(--ink-soft)', textDecoration: 'none' }}
+          {/* ZIG-ZAG 2: Character + Golden Phone Left | Text Right */}
+          <div className="sb-zigzag-row reverse">
+            <div className="sb-phone-stage">
+              <img
+                src="/illustrations/char-shift.jpg"
+                alt=""
+                className="sb-side-character"
+                loading="lazy"
+              />
+
+              <div className="sb-phone-with-grass">
+                <div className="sb-golden-phone">
+                  <div className="sb-golden-phone-screen">
+                    <div
+                      style={{
+                        background: 'linear-gradient(135deg, #5CA62B 0%, #3E8E22 100%)',
+                        borderRadius: 16,
+                        padding: '12px 13px',
+                        color: '#ffffff',
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.84rem' }}>
+                          {t.zigzag2.phoneTitle}
+                        </span>
+                        <Clock size={15} />
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontWeight: 900,
+                          fontSize: '1.25rem',
+                          marginTop: 4,
+                        }}
+                      >
+                        {shiftDaysCount} {lang === 'vi' ? 'ngày' : 'days'} · {shiftHoursCount}h
+                      </div>
+                      <div style={{ fontSize: '0.73rem', opacity: 0.92 }}>
+                        ≈ {shiftPayK.toLocaleString('vi-VN')}.000 ₫
+                      </div>
+                    </div>
+
+                    <div style={{ fontSize: '0.72rem', color: 'var(--muted)', fontWeight: 600 }}>
+                      {t.zigzag2.phoneSub}
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
+                      {weekdaysOrder.map((dKey) => {
+                        const active = Boolean(demoShifts[dKey]);
+                        return (
+                          <button
+                            key={dKey}
+                            type="button"
+                            onClick={() => toggleDemoShift(dKey)}
+                            style={{
+                              padding: '7px 0',
+                              borderRadius: 10,
+                              border: active ? 'none' : '1px solid rgba(30, 43, 51, 0.14)',
+                              background: active ? 'var(--leaf)' : '#F7F8F6',
+                              color: active ? '#ffffff' : 'var(--ink)',
+                              fontFamily: 'var(--font-display)',
+                              fontWeight: 800,
+                              fontSize: '0.72rem',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {lang === 'vi' ? dKey : weekdaysEn[dKey]}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      style={{ width: '100%', height: 34, fontSize: '0.8rem' }}
+                      onClick={() => onEnterApp('work')}
+                    >
+                      {t.zigzag2.cta}
+                    </button>
+                  </div>
+                </div>
+                <div className="sb-meadow-pedestal" />
+              </div>
+            </div>
+
+            <div className="sb-zigzag-copy">
+              <span className="sb-outline-tag">
+                <Briefcase size={15} color="var(--amber-hover)" />
+                {t.zigzag2.tag}
+              </span>
+              <h3>{t.zigzag2.heading}</h3>
+              <p>{t.zigzag2.body}</p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => onEnterApp('work')}
               >
-                {item.label}
-              </a>
+                {t.zigzag2.cta}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          SECTION 4: WAVY SAGE-GREEN STATS BAND (#E9F3E6)
+          ========================================================= */}
+      <OrganicSectionWave topBg="#FFFFFF" bottomFill="#E9F3E6" />
+
+      <section id="thong-ke" className="sb-stats-band">
+        <div className="sb-container">
+          <div className="sb-stats-grid">
+            {t.stats.items.map((st, i) => (
+              <div key={i}>
+                <div className="sb-stat-label">{st.label}</div>
+                <div className="sb-stat-value">{st.value}</div>
+                <div className="sb-stat-sub">{st.sub}</div>
+              </div>
             ))}
           </div>
-
-          <div style={{ width: '100%', fontSize: '0.82rem', color: 'var(--muted)', marginTop: 4 }}>
-            © {new Date().getFullYear()} ManageAll · {t.footer.madeFor}
-          </div>
         </div>
-      </footer>
+      </section>
 
-      {/* Bottom-Right Interactive Mascot Assistant ("Hỏi Tích Tắc") */}
-      {helperOpen && (
-        <div className="paper-card assistant-popover">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <TichTacMascot size={32} />
-              <strong style={{ fontFamily: 'var(--font-display)', color: 'var(--ink)' }}>
-                {t.assistant.title}
-              </strong>
-            </div>
-            <button
-              type="button"
-              onClick={() => setHelperOpen(false)}
-              style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--muted)' }}
-              aria-label="Đóng hộp thoại trợ lý"
-            >
-              <X size={18} />
-            </button>
-          </div>
+      <OrganicSectionWave topBg="#E9F3E6" bottomFill="#35ADE4" flip />
 
-          <div
-            className="paper-recessed"
-            style={{ padding: '10px 12px', fontSize: '0.88rem', color: 'var(--ink)', marginBottom: 10 }}
+      {/* =========================================================
+          SECTION 5 & 6: PANORAMIC MEADOW CLOSING CTA & FOOTER
+          ========================================================= */}
+      <section id="bat-dau" className="sb-closing-meadow">
+        <img
+          src="/illustrations/footer-meadow.jpg"
+          alt=""
+          className="sb-closing-art"
+          loading="lazy"
+        />
+
+        <div className="sb-closing-cta-box">
+          <h2>{t.closing.heading}</h2>
+          <p>{t.closing.sub}</p>
+          <button
+            type="button"
+            className="btn btn-primary btn-lg"
+            onClick={() => onEnterApp('today')}
           >
-            {helperAnswer || t.assistant.greeting}
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              style={{ justifyContent: 'flex-start' }}
-              onClick={() => setHelperAnswer(t.assistant.a1)}
-            >
-              {t.assistant.q1}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              style={{ justifyContent: 'flex-start' }}
-              onClick={() => setHelperAnswer(t.assistant.a2)}
-            >
-              {t.assistant.q2}
-            </button>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => onEnterApp('today')}
-            >
-              <Zap size={15} /> {t.assistant.openBtn}
-            </button>
-          </div>
+            {t.closing.cta}
+          </button>
         </div>
-      )}
 
-      <div className="assistant-launcher">
-        <button
-          type="button"
-          className="assistant-pill-label"
-          onClick={() => setHelperOpen((v) => !v)}
-        >
-          {t.assistant.pill}
-        </button>
-        <button
-          type="button"
-          className="assistant-avatar-btn"
-          onClick={() => setHelperOpen((v) => !v)}
-          aria-label={t.assistant.pill}
-        >
-          <TichTacMascot size={42} />
-          <span className="assistant-online-dot" />
-        </button>
-      </div>
+        <footer className="sb-footer-bar">
+          <div
+            className="sb-container"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              fontSize: '0.86rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800 }}>
+              <TichTacMascot size={26} />
+              <span>{t.closing.copyright}</span>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, fontWeight: 700 }}>
+              <a
+                href="#trang-chu"
+                style={{ color: '#ffffff', textDecoration: 'none' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('trang-chu');
+                }}
+              >
+                {t.nav.home}
+              </a>
+              <a
+                href="#kham-pha"
+                style={{ color: '#ffffff', textDecoration: 'none' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('kham-pha');
+                }}
+              >
+                {t.nav.explore}
+              </a>
+              <a
+                href="#tinh-nang"
+                style={{ color: '#ffffff', textDecoration: 'none' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollTo('tinh-nang');
+                }}
+              >
+                {t.nav.features}
+              </a>
+              <a
+                href="#app"
+                style={{ color: '#ffd466', textDecoration: 'none' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onEnterApp('today');
+                }}
+              >
+                {t.nav.cta} →
+              </a>
+            </div>
+          </div>
+        </footer>
+      </section>
     </div>
   );
 }
