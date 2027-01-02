@@ -124,11 +124,11 @@ export function CalendarView({
           </button>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            style={{ width: 36, padding: 0 }}
+            style={{ width: 34, padding: 0 }}
             onClick={() => navigatePeriod(-1)}
             aria-label="Trước"
           >
@@ -138,8 +138,8 @@ export function CalendarView({
             style={{
               fontFamily: 'var(--font-display)',
               fontWeight: 800,
-              fontSize: '1.08rem',
-              minWidth: 165,
+              fontSize: '1.02rem',
+              minWidth: 128,
               textAlign: 'center',
               color: 'var(--ink)',
             }}
@@ -151,7 +151,7 @@ export function CalendarView({
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            style={{ width: 36, padding: 0 }}
+            style={{ width: 34, padding: 0 }}
             onClick={() => navigatePeriod(1)}
             aria-label="Sau"
           >
@@ -177,7 +177,7 @@ export function CalendarView({
           style={{
             padding: '12px 16px',
             background: quickShiftMode ? 'var(--teal-wash)' : 'var(--card)',
-            borderColor: quickShiftMode ? 'var(--primary-edge)' : 'var(--ink-soft)',
+            borderColor: quickShiftMode ? 'var(--primary-edge)' : 'rgba(30, 43, 51, 0.08)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -236,8 +236,8 @@ export function CalendarView({
                 style={{
                   padding: 14,
                   cursor: 'pointer',
-                  borderColor: isSelected ? 'var(--primary-edge)' : 'var(--ink-soft)',
-                  background: isToday ? '#fffaf0' : 'var(--card)',
+                  borderColor: isSelected ? 'var(--primary-edge)' : 'rgba(30, 43, 51, 0.08)',
+                  background: isToday ? '#F3FAF0' : 'var(--card)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
@@ -349,14 +349,14 @@ export function CalendarView({
                     borderRadius: 14,
                     border: isSelected
                       ? '2px solid var(--primary-edge)'
-                      : '1.5px solid rgba(90, 59, 40, 0.25)',
+                      : '1px solid rgba(30, 43, 51, 0.1)',
                     background: isSelected
                       ? 'var(--teal-wash)'
                       : isToday
-                        ? '#fff7dc'
+                        ? '#FFF7DF'
                         : cell.inMonth
-                          ? '#fffcf5'
-                          : 'rgba(234, 217, 188, 0.45)',
+                          ? '#FFFFFF'
+                          : 'rgba(235, 240, 236, 0.6)',
                     opacity: cell.inMonth ? 1 : 0.55,
                     cursor: 'pointer',
                     display: 'flex',

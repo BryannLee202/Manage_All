@@ -9,7 +9,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { CalendarView } from './components/CalendarView';
-import { TichTacMascot } from './components/LandingMascot';
+import { TichTacMascot, WorkspaceAmbientMeadow } from './components/LandingMascot';
 import { LandingPage } from './components/LandingPage';
 import { ShiftModal } from './components/ShiftModal';
 import { StatsView } from './components/StatsView';
@@ -298,8 +298,12 @@ export function App() {
   ];
 
   return (
-    <div>
-      {/* Sticky Frosted Header */}
+    <div className="workspace-shell">
+      <div className="workspace-ambient-bg" aria-hidden="true" />
+      <WorkspaceAmbientMeadow />
+
+      <div className="workspace-content-layer">
+        {/* Sticky Frosted Header */}
       <header className="app-header">
         <div className="app-header-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -486,6 +490,7 @@ export function App() {
           }}
         />
       )}
+      </div>
     </div>
   );
 }

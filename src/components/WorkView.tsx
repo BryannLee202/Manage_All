@@ -85,7 +85,7 @@ export function WorkView({
           )}
         </div>
 
-        <div className="paper-card" style={{ padding: '16px 18px', background: '#fffaf0' }}>
+        <div className="paper-card" style={{ padding: '16px 18px', background: '#FFFAF0' }}>
           <span className="tag-pill tag-honey" style={{ marginBottom: 8 }}>
             <CalendarCheck size={12} /> {MONTH_NAMES[viewMonth]} {viewYear}
           </span>
@@ -208,12 +208,12 @@ export function WorkView({
                   minHeight: 62,
                   padding: 6,
                   borderRadius: 14,
-                  border: hasShift ? '2px solid var(--primary-edge)' : '1.5px solid rgba(90, 59, 40, 0.25)',
+                  border: hasShift ? '2px solid var(--primary-edge)' : '1px solid rgba(30, 43, 51, 0.1)',
                   background: hasShift
                     ? 'var(--teal-wash)'
                     : cell.inMonth
-                      ? '#fffcf5'
-                      : 'rgba(234, 217, 188, 0.45)',
+                      ? '#FFFFFF'
+                      : 'rgba(235, 240, 236, 0.6)',
                   opacity: cell.inMonth ? 1 : 0.5,
                   cursor: 'pointer',
                   display: 'flex',

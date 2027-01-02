@@ -66,8 +66,8 @@ export function TaskCard({
       style={{
         padding: '14px 16px',
         opacity: task.completed ? 0.78 : 1,
-        borderColor: overdue ? 'var(--peach-edge)' : 'var(--ink-soft)',
-        background: overdue ? '#fff8f4' : 'var(--card)',
+        borderColor: overdue ? 'var(--peach-edge)' : 'rgba(30, 43, 51, 0.08)',
+        background: overdue ? '#FFF8F6' : 'var(--card)',
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

@@ -61,7 +61,7 @@ export function TodayView({
         className="paper-card"
         style={{
           padding: '22px 24px',
-          background: 'linear-gradient(180deg, #fbf4e6 0%, #f7ebd2 100%)',
+          background: 'linear-gradient(135deg, #EBF8FE 0%, #FFFFFF 55%, #F2F9EE 100%)',
         }}
       >
         <div
@@ -107,7 +107,7 @@ export function TodayView({
           className="paper-card"
           style={{
             padding: '16px 20px',
-            background: '#fff3ec',
+            background: '#FFF5F2',
             borderColor: 'var(--peach-edge)',
           }}
         >
