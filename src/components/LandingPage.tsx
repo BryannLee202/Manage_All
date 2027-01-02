@@ -10,6 +10,7 @@ import {
 import { MainTab } from '../types/app';
 import { LANDING_COPY, LandingLang } from '../utils/landingCopy';
 import {
+  HeroCardCornerArt,
   HeroScallopWave,
   ManageAllLogo,
   OrganicSectionWave,
@@ -169,7 +170,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
           <div className="sb-hero-grid">
             <div className="sb-hero-copy">
               <h1 className="sb-hero-h1">
-                <span className="sb-green-pill">{t.hero.pill1}</span>
+                {t.hero.pill1}
                 <br />
                 {t.hero.connector}{' '}
                 <span className="sb-green-pill">{t.hero.pill2}</span>
@@ -188,13 +189,15 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
               </button>
             </div>
 
-            {/* Hero Right: Live Interactive Workspace Snapshot (Zero animal mascots) */}
+            {/* Hero Right: Enlarged Interactive Workspace Snapshot + Corner Stationery Art */}
             <div className="sb-hero-preview-stage">
               <div className="sb-speech-pill sb-bubble-1">{t.hero.bubbles[0]}</div>
               <div className="sb-speech-pill sb-bubble-2">{t.hero.bubbles[3]}</div>
 
               <div className="sb-hero-preview-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <HeroCardCornerArt />
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingRight: 44 }}>
                   <span className="tag-pill tag-teal">
                     <Sparkles size={13} /> {t.zigzag1.phoneTitle}
                   </span>

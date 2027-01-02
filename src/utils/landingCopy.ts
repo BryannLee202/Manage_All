@@ -77,7 +77,7 @@ export const LANDING_COPY: Record<LandingLang, LandingTranslation> = {
       connector: 'chấm công',
       pill2: '1 chạm',
       tail: 'không lo trễ hạn.',
-      sub: 'Biến bài tập trên trường và lịch đi làm thêm thành một hành trình nhẹ nhàng — ấn chọn ngày là tự ra tổng giờ & lương.',
+      sub: 'Biến bài tập và lịch làm thêm thành hành trình nhẹ nhàng — bấm chọn ngày là tự ra tổng giờ & lương.',
       cta: 'Bắt đầu ngay',
       scrollLabel: 'Cuộn xuống',
       bubbles: [

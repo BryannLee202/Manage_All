@@ -62,17 +62,17 @@ export function SubtleHiddenHeroBackdrop() {
       >
         <defs>
           <linearGradient id="softSky" x1="720" y1="0" x2="720" y2="540" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2EA7E0" stopOpacity="0.22" />
-            <stop offset="55%" stopColor="#8FD8F8" stopOpacity="0.14" />
-            <stop offset="100%" stopColor="#FDE2B8" stopOpacity="0.2" />
+            <stop offset="0%" stopColor="#2EA7E0" stopOpacity="0.28" />
+            <stop offset="55%" stopColor="#8FD8F8" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#FDE2B8" stopOpacity="0.26" />
           </linearGradient>
-          <linearGradient id="softHill1" x1="720" y1="450" x2="720" y2="760" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#5CA62B" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#E9F3E6" stopOpacity="0.04" />
+          <linearGradient id="softHill1" x1="720" y1="440" x2="720" y2="760" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#5CA62B" stopOpacity="0.36" />
+            <stop offset="100%" stopColor="#45821D" stopOpacity="0.18" />
           </linearGradient>
-          <linearGradient id="softHill2" x1="720" y1="540" x2="720" y2="760" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2EA7E0" stopOpacity="0.13" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          <linearGradient id="softHill2" x1="720" y1="530" x2="720" y2="760" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#2EA7E0" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#5CA62B" stopOpacity="0.16" />
           </linearGradient>
         </defs>
 
@@ -110,9 +110,14 @@ export function SubtleHiddenHeroBackdrop() {
 export function HeroScallopWave({ fill = '#F7F8F6' }: { fill?: string }) {
   return (
     <div className="sb-wave-bottom" aria-hidden="true">
-      <svg viewBox="0 0 1440 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 1440 104" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path
-          d="M0,62 C110,28 210,34 310,60 C410,24 520,20 620,56 C720,16 840,14 940,56 C1040,24 1150,26 1250,60 C1330,34 1395,38 1440,56 L1440,96 L0,96 Z"
+          d="M0,58 C110,22 210,28 310,56 C410,18 520,14 620,52 C720,10 840,8 940,52 C1040,18 1150,20 1250,56 C1330,28 1395,32 1440,52 L1440,104 L0,104 Z"
+          fill="#FFFFFF"
+          opacity="0.72"
+        />
+        <path
+          d="M0,68 C110,34 210,40 310,66 C410,30 520,26 620,62 C720,22 840,20 940,62 C1040,30 1150,32 1250,66 C1330,40 1395,44 1440,62 L1440,104 L0,104 Z"
           fill={fill}
         />
       </svg>
@@ -357,6 +362,36 @@ export function ZigZagSideIllustration({ variant }: { variant: 'tasks' | 'shifts
       <path d="M88 67 V86 L102 94" stroke="#5CA62B" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="108" y="114" width="56" height="28" rx="14" fill="#5CA62B" />
       <rect x="120" y="124" width="32" height="8" rx="4" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+/**
+ * Clean Floating Stationery & Mini-Chart Illustration for Hero Card Top-Right Corner (No animals)
+ */
+export function HeroCardCornerArt() {
+  return (
+    <svg
+      width="98"
+      height="98"
+      viewBox="0 0 120 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="sb-hero-corner-art"
+      aria-hidden="true"
+    >
+      {/* Mini Notebook Card */}
+      <rect x="20" y="24" width="76" height="80" rx="20" transform="rotate(8 58 64)" fill="#E9F3E6" />
+      <rect x="26" y="18" width="74" height="78" rx="18" transform="rotate(8 63 57)" fill="#FFFFFF" />
+      {/* Mini Progress Bars */}
+      <rect x="42" y="38" width="40" height="8" rx="4" transform="rotate(8 62 42)" fill="#2EA7E0" opacity="0.35" />
+      <rect x="40" y="53" width="32" height="8" rx="4" transform="rotate(8 56 57)" fill="#5CA62B" opacity="0.5" />
+      {/* Golden Bell / Clock Circle */}
+      <circle cx="88" cy="28" r="21" fill="#F5B731" />
+      <path d="M88 18 V28 L95 32" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Floating Green Check */}
+      <circle cx="30" cy="84" r="15" fill="#5CA62B" />
+      <path d="M24 84 L28.5 88.5 L36.5 79.5" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
