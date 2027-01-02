@@ -73,11 +73,11 @@ export const LANDING_COPY: Record<LandingLang, LandingTranslation> = {
       cta: 'Mở sổ việc',
     },
     hero: {
-      pill1: 'Ghi việc gọn gàng,',
-      connector: 'chấm công',
-      pill2: '1 chạm',
-      tail: 'không lo trễ hạn.',
-      sub: 'Biến bài tập và lịch làm thêm thành hành trình nhẹ nhàng — bấm chọn ngày là tự ra tổng giờ & lương.',
+      pill1: 'Ghi việc gọn, Tính giờ nhanh',
+      connector: 'và',
+      pill2: 'Không trễ hạn',
+      tail: 'mỗi ngày.',
+      sub: 'Quản lý lịch học, lịch làm thêm và tự động tính giờ công chỉ bằng một cú chạm.',
       cta: 'Bắt đầu ngay',
       scrollLabel: 'Cuộn xuống',
       bubbles: [
