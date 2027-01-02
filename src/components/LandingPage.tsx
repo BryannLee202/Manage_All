@@ -11,9 +11,12 @@ import { MainTab } from '../types/app';
 import { LANDING_COPY, LandingLang } from '../utils/landingCopy';
 import {
   HeroScallopWave,
+  ManageAllLogo,
   OrganicSectionWave,
+  ShowcaseCardArt,
   SubtleGeometricBackdrop,
-  TichTacMascot,
+  SubtleHiddenHeroBackdrop,
+  ZigZagSideIllustration,
 } from './LandingMascot';
 
 interface LandingPageProps {
@@ -75,18 +78,13 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
   return (
     <div className="storybook-landing">
       {/* =========================================================
-          SECTION 1: TRANSPARENT HEADER + FULL-BLEED PANORAMIC HERO
+          SECTION 1: CLEAN HEADER + HERO WITH SUBTLE HIDDEN BACKDROP
           ========================================================= */}
       <section id="trang-chu" className="sb-hero-wrapper">
-        <img
-          src="/illustrations/hero-panorama.jpg"
-          alt=""
-          className="sb-hero-bg-art"
-        />
-        <div className="sb-hero-sky-veil" />
+        <SubtleHiddenHeroBackdrop />
 
         <div className="sb-container">
-          {/* Transparent Overlay Header */}
+          {/* Clean Top Navigation */}
           <header className="sb-nav">
             <a
               href="#trang-chu"
@@ -96,7 +94,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
                 scrollTo('trang-chu');
               }}
             >
-              <TichTacMascot size={40} />
+              <ManageAllLogo size={38} />
               <span>ManageAll</span>
             </a>
 
@@ -190,12 +188,96 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
               </button>
             </div>
 
-            {/* Right Column: Floating Speech Bubbles around Flying Characters */}
-            <div className="sb-hero-bubbles" aria-hidden="true">
+            {/* Hero Right: Live Interactive Workspace Snapshot (Zero animal mascots) */}
+            <div className="sb-hero-preview-stage">
               <div className="sb-speech-pill sb-bubble-1">{t.hero.bubbles[0]}</div>
-              <div className="sb-speech-pill sb-bubble-2">{t.hero.bubbles[1]}</div>
-              <div className="sb-speech-pill sb-bubble-3">{t.hero.bubbles[2]}</div>
-              <div className="sb-speech-pill sb-bubble-4">{t.hero.bubbles[3]}</div>
+              <div className="sb-speech-pill sb-bubble-2">{t.hero.bubbles[3]}</div>
+
+              <div className="sb-hero-preview-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="tag-pill tag-teal">
+                    <Sparkles size={13} /> {t.zigzag1.phoneTitle}
+                  </span>
+                  <span className="tag-pill tag-honey">
+                    {shiftDaysCount} {lang === 'vi' ? 'ngày' : 'days'} · {shiftHoursCount}h
+                  </span>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 5 }}>
+                  {weekdaysOrder.map((dKey) => {
+                    const active = Boolean(demoShifts[dKey]);
+                    return (
+                      <button
+                        key={dKey}
+                        type="button"
+                        onClick={() => toggleDemoShift(dKey)}
+                        style={{
+                          padding: '7px 0',
+                          borderRadius: 10,
+                          border: active ? 'none' : '1px solid rgba(30, 43, 51, 0.12)',
+                          background: active ? 'var(--leaf)' : '#F7F8F6',
+                          color: active ? '#ffffff' : 'var(--ink)',
+                          fontFamily: 'var(--font-display)',
+                          fontWeight: 800,
+                          fontSize: '0.76rem',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {lang === 'vi' ? dKey : weekdaysEn[dKey]}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+                  {t.zigzag1.tasks.slice(0, 2).map((task) => {
+                    const isDone = Boolean(demoDoneIds[task.id]);
+                    return (
+                      <button
+                        key={task.id}
+                        type="button"
+                        onClick={() => toggleDemoTask(task.id)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 9,
+                          padding: '8px 11px',
+                          borderRadius: 13,
+                          border: isDone
+                            ? '1.5px solid rgba(92, 166, 43, 0.4)'
+                            : '1px solid rgba(30, 43, 51, 0.1)',
+                          background: isDone ? '#E9F3E6' : '#F7F8F6',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <span
+                          className={`paper-check ${isDone ? 'checked' : ''}`}
+                          style={{ width: 20, height: 20, minWidth: 20, borderRadius: 99 }}
+                        >
+                          {isDone && <Check size={12} strokeWidth={3} />}
+                        </span>
+                        <span style={{ flex: 1, minWidth: 0 }}>
+                          <span
+                            style={{
+                              display: 'block',
+                              fontSize: '0.8rem',
+                              fontWeight: 700,
+                              color: 'var(--ink)',
+                              textDecoration: isDone ? 'line-through' : 'none',
+                            }}
+                          >
+                            {task.text}
+                          </span>
+                          <span style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 600 }}>
+                            {task.meta}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -235,7 +317,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
           </div>
 
           <div className="sb-cards-grid">
-            {t.showcase.cards.map((card) => (
+            {t.showcase.cards.map((card, idx) => (
               <article
                 key={card.id}
                 className="sb-tilt-card"
@@ -250,7 +332,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
                 }}
               >
                 <div className="sb-card-art-wrap">
-                  <img src={card.image} alt={card.title} loading="lazy" />
+                  <ShowcaseCardArt index={idx} />
                   <span className="sb-card-corner-tag">{card.tag}</span>
                 </div>
 
@@ -268,7 +350,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
                       fontWeight: 600,
                     }}
                   >
-                    <TichTacMascot size={20} />
+                    <ManageAllLogo size={20} />
                     <span>{card.subtitle}</span>
                   </div>
                 </div>
@@ -285,7 +367,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
           ========================================================= */}
       <section id="tinh-nang" className="sb-zigzag-section">
         <div className="sb-container">
-          {/* ZIG-ZAG 1: Text Left | Golden Phone + Study Character Right */}
+          {/* ZIG-ZAG 1: Text Left | Golden Phone + Desk Illustration Right */}
           <div className="sb-zigzag-row">
             <div className="sb-zigzag-copy">
               <span className="sb-outline-tag">
@@ -396,24 +478,14 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
                 <div className="sb-meadow-pedestal" />
               </div>
 
-              <img
-                src="/illustrations/char-study.jpg"
-                alt=""
-                className="sb-side-character"
-                loading="lazy"
-              />
+              <ZigZagSideIllustration variant="tasks" />
             </div>
           </div>
 
-          {/* ZIG-ZAG 2: Character + Golden Phone Left | Text Right */}
+          {/* ZIG-ZAG 2: Clock Illustration + Golden Phone Left | Text Right */}
           <div className="sb-zigzag-row reverse">
             <div className="sb-phone-stage">
-              <img
-                src="/illustrations/char-shift.jpg"
-                alt=""
-                className="sb-side-character"
-                loading="lazy"
-              />
+              <ZigZagSideIllustration variant="shifts" />
 
               <div className="sb-phone-with-grass">
                 <div className="sb-golden-phone">
@@ -529,18 +601,13 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
         </div>
       </section>
 
-      <OrganicSectionWave topBg="#E9F3E6" bottomFill="#35ADE4" flip />
+      <OrganicSectionWave topBg="#E9F3E6" bottomFill="#EFF8FD" flip />
 
       {/* =========================================================
-          SECTION 5 & 6: PANORAMIC MEADOW CLOSING CTA & FOOTER
+          SECTION 5 & 6: SUBTLE HIDDEN MEADOW CLOSING CTA & FOOTER
           ========================================================= */}
       <section id="bat-dau" className="sb-closing-meadow">
-        <img
-          src="/illustrations/footer-meadow.jpg"
-          alt=""
-          className="sb-closing-art"
-          loading="lazy"
-        />
+        <SubtleHiddenHeroBackdrop />
 
         <div className="sb-closing-cta-box">
           <h2>{t.closing.heading}</h2>
@@ -567,14 +634,14 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800 }}>
-              <TichTacMascot size={26} />
+              <ManageAllLogo size={26} />
               <span>{t.closing.copyright}</span>
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, fontWeight: 700 }}>
               <a
                 href="#trang-chu"
-                style={{ color: '#ffffff', textDecoration: 'none' }}
+                style={{ color: 'var(--ink-soft)', textDecoration: 'none' }}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo('trang-chu');
@@ -584,7 +651,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
               </a>
               <a
                 href="#kham-pha"
-                style={{ color: '#ffffff', textDecoration: 'none' }}
+                style={{ color: 'var(--ink-soft)', textDecoration: 'none' }}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo('kham-pha');
@@ -594,7 +661,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
               </a>
               <a
                 href="#tinh-nang"
-                style={{ color: '#ffffff', textDecoration: 'none' }}
+                style={{ color: 'var(--ink-soft)', textDecoration: 'none' }}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo('tinh-nang');
@@ -604,7 +671,7 @@ export function LandingPage({ onEnterApp }: LandingPageProps) {
               </a>
               <a
                 href="#app"
-                style={{ color: '#ffd466', textDecoration: 'none' }}
+                style={{ color: 'var(--leaf-dark)', textDecoration: 'none' }}
                 onClick={(e) => {
                   e.preventDefault();
                   onEnterApp('today');
