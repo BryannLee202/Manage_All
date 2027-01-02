@@ -1,11 +1,11 @@
 {
-  "name": "ManageAll — Sổ tay việc hằng ngày & Chấm công 1 chạm",
+  "name": "ManageAll — Quản lý việc hằng ngày & Chấm công 1 chạm",
   "short_name": "ManageAll",
-  "description": "Sổ tay quản lý công việc theo ngày, thứ, tuần, tháng, năm và chấm công tính giờ làm tự động.",
+  "description": "Quản lý công việc theo ngày, thứ, tuần, tháng, năm và chấm công tính giờ làm tự động.",
   "start_url": "/#app",
   "display": "standalone",
-  "background_color": "#f6efe2",
-  "theme_color": "#2f9e66",
+  "background_color": "#F7F8F6",
+  "theme_color": "#2EA7E0",
   "orientation": "portrait-primary",
   "icons": [
     {

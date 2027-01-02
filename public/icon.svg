@@ -1,25 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <!-- Outer rounded badge -->
-  <rect x="6" y="8" width="108" height="106" rx="28" fill="#2f9e66" stroke="#4d3b2c" stroke-width="5"/>
-  <!-- Notebook top spiral rings -->
-  <rect x="32" y="4" width="12" height="18" rx="6" fill="#f8e39c" stroke="#4d3b2c" stroke-width="4"/>
-  <rect x="54" y="4" width="12" height="18" rx="6" fill="#f8e39c" stroke="#4d3b2c" stroke-width="4"/>
-  <rect x="76" y="4" width="12" height="18" rx="6" fill="#f8e39c" stroke="#4d3b2c" stroke-width="4"/>
-  <!-- Cute Owl-Clock Mascot "Tích Tắc" face -->
-  <rect x="20" y="24" width="80" height="74" rx="24" fill="#fffaf0" stroke="#4d3b2c" stroke-width="4.5"/>
-  <!-- Owl ear tufts -->
-  <path d="M24 34 L18 18 L36 24 Z" fill="#f5b041" stroke="#4d3b2c" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M96 34 L102 18 L84 24 Z" fill="#f5b041" stroke="#4d3b2c" stroke-width="4" stroke-linejoin="round"/>
-  <!-- Eyes -->
-  <circle cx="44" cy="54" r="11" fill="#2c2219"/>
-  <circle cx="76" cy="54" r="11" fill="#2c2219"/>
-  <circle cx="41" cy="50" r="3.8" fill="#ffffff"/>
-  <circle cx="73" cy="50" r="3.8" fill="#ffffff"/>
-  <!-- Blush cheeks -->
-  <ellipse cx="30" cy="64" rx="5.5" ry="3.5" fill="#f49d8a"/>
-  <ellipse cx="90" cy="64" rx="5.5" ry="3.5" fill="#f49d8a"/>
-  <!-- Cute beak -->
-  <path d="M55 59 L65 59 L60 67 Z" fill="#f5b041" stroke="#4d3b2c" stroke-width="3" stroke-linejoin="round"/>
-  <!-- Green checkmark badge on belly -->
-  <path d="M47 80 L56 89 L75 71" fill="none" stroke="#2f9e66" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2EA7E0"/>
+      <stop offset="100%" stop-color="#5CA62B"/>
+    </linearGradient>
+  </defs>
+  <!-- Lineless 2D Flat Vector Rounded Badge -->
+  <rect x="6" y="6" width="108" height="108" rx="30" fill="url(#skyGrad)"/>
+  <!-- Cute Lineless Flat Owl Mascot -->
+  <ellipse cx="60" cy="66" rx="36" ry="34" fill="#FFFFFF"/>
+  <path d="M28 42 L20 22 L42 32 Z" fill="#F5B731"/>
+  <path d="M92 42 L100 22 L78 32 Z" fill="#F5B731"/>
+  <circle cx="45" cy="57" r="9.5" fill="#1E2B33"/>
+  <circle cx="75" cy="57" r="9.5" fill="#1E2B33"/>
+  <circle cx="42.5" cy="53.5" r="3.4" fill="#FFFFFF"/>
+  <circle cx="72.5" cy="53.5" r="3.4" fill="#FFFFFF"/>
+  <ellipse cx="32" cy="66" rx="5" ry="3.2" fill="#FF9E8A"/>
+  <ellipse cx="88" cy="66" rx="5" ry="3.2" fill="#FF9E8A"/>
+  <path d="M55 62 L65 62 L60 70 Z" fill="#F5B731"/>
+  <!-- Leaf-Green Checkmark Pill on Belly -->
+  <rect x="40" y="75" width="40" height="18" rx="9" fill="#5CA62B"/>
+  <path d="M51 84 L57.5 89.5 L70 79" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
