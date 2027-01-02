@@ -368,20 +368,22 @@ textarea {
   z-index: 2;
 }
 
-/* 1. Clean Light Canvas Header + Subtle Hidden Scenic Backdrop ("ẩn ở dưới" like yupyup.me) */
+/* 1. Transparent Header + Full-Saturation Panoramic Hero (1:1 Funfluent Composition) */
 .sb-hero-wrapper {
   position: relative;
-  background: linear-gradient(180deg, #eff8fd 0%, #f7f8f6 68%, #f2f6ef 100%);
-  min-height: 700px;
-  padding-bottom: 110px;
+  background: linear-gradient(180deg, #26a2dc 0%, #8fd8f8 52%, #fde2b8 84%, #5ca62b 100%);
+  min-height: 740px;
+  padding-bottom: 130px;
   overflow: hidden;
 }
 
-.sb-hidden-backdrop {
+.sb-hero-bg-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
   z-index: 0;
   pointer-events: none;
 }
@@ -401,10 +403,11 @@ textarea {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--ink);
+  color: #ffffff;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.55rem;
+  font-size: 1.58rem;
+  text-shadow: 0 2px 10px rgba(15, 76, 117, 0.25);
 }
 
 .sb-nav-links {
@@ -414,31 +417,31 @@ textarea {
 }
 
 .sb-nav-links a {
-  color: var(--ink-soft);
+  color: #ffffff;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.95rem;
-  transition: color 0.15s ease, transform 0.15s ease;
+  text-shadow: 0 1px 6px rgba(15, 76, 117, 0.22);
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
 .sb-nav-links a:hover {
-  color: var(--leaf-dark);
+  opacity: 0.88;
   transform: translateY(-1px);
 }
 
 .sb-lang-toggle {
   display: inline-flex;
-  background: #ffffff;
-  border: 1px solid rgba(30, 43, 51, 0.12);
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
   border-radius: 999px;
   padding: 3px;
-  box-shadow: 0 3px 10px rgba(30, 43, 51, 0.05);
 }
 
 .sb-lang-btn {
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: #ffffff;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.8rem;
@@ -448,18 +451,18 @@ textarea {
 }
 
 .sb-lang-btn.active {
-  background: var(--leaf);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .sb-hero-grid {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  gap: 28px;
-  padding: 36px 0 28px;
+  gap: 24px;
+  padding: 44px 0 36px;
 }
 
 .sb-hero-grid > * {
@@ -473,9 +476,9 @@ textarea {
 .sb-hero-h1 {
   font-size: clamp(2.15rem, 4.1vw, 3.2rem);
   font-weight: 900;
-  line-height: 1.28;
-  color: var(--ink);
-  margin-bottom: 18px;
+  line-height: 1.32;
+  color: #16242c;
+  margin-bottom: 16px;
 }
 
 /* Signature Green Pill Word Highlight (#5CA62B with white text) */
@@ -485,51 +488,24 @@ textarea {
   color: #ffffff;
   padding: 2px 18px 5px;
   border-radius: 18px;
-  box-shadow: 0 6px 16px rgba(69, 130, 29, 0.22);
+  box-shadow: 0 6px 16px rgba(69, 130, 29, 0.25);
   margin: 3px 4px 3px 0;
 }
 
+/* Clean text directly on sky (no white box) */
 .sb-hero-sub {
   font-size: clamp(1rem, 1.25vw, 1.08rem);
-  font-weight: 500;
-  color: var(--muted);
-  margin: 0 0 26px;
-  max-width: 530px;
-  line-height: 1.62;
+  font-weight: 600;
+  color: #1d323e;
+  margin: 0 0 24px;
+  max-width: 510px;
+  line-height: 1.58;
 }
 
-/* Hero Right: Clean Enlarged Interactive Workspace Preview (Zero animal mascots) */
-.sb-hero-preview-stage {
+/* Right Hero Floating Speech Bubbles over Panoramic Characters */
+.sb-hero-bubbles {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 28px 16px 22px;
-}
-
-.sb-hero-preview-card {
-  width: 100%;
-  max-width: 446px;
-  background: #ffffff;
-  border: 1px solid rgba(30, 43, 51, 0.09);
-  border-radius: 28px;
-  padding: 22px;
-  box-shadow: 0 22px 52px rgba(30, 43, 51, 0.12), 0 6px 16px rgba(46, 167, 224, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  position: relative;
-  z-index: 2;
-}
-
-.sb-hero-corner-art {
-  position: absolute;
-  top: -34px;
-  right: -24px;
-  z-index: 4;
-  filter: drop-shadow(0 10px 20px rgba(30, 43, 51, 0.12));
-  pointer-events: none;
-  animation: sb-float 4.6s ease-in-out infinite;
+  min-height: 330px;
 }
 
 .sb-speech-pill {
@@ -541,8 +517,7 @@ textarea {
   font-size: 0.84rem;
   padding: 7px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(30, 43, 51, 0.08);
-  box-shadow: 0 8px 20px rgba(30, 43, 51, 0.1);
+  box-shadow: 0 8px 20px rgba(20, 60, 90, 0.16);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -550,16 +525,39 @@ textarea {
   animation: sb-float 4.2s ease-in-out infinite;
 }
 
+.sb-speech-pill::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 20px;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  transform: rotate(45deg);
+}
+
 .sb-bubble-1 {
-  top: -12px;
-  left: -8px;
+  top: 4px;
+  left: 24%;
   animation-delay: 0s;
 }
 
 .sb-bubble-2 {
-  bottom: -10px;
-  right: -4px;
-  animation-delay: 1.3s;
+  top: 68px;
+  right: 2%;
+  animation-delay: 1.1s;
+}
+
+.sb-bubble-3 {
+  bottom: 92px;
+  left: 2%;
+  animation-delay: 2s;
+}
+
+.sb-bubble-4 {
+  bottom: 24px;
+  right: 14%;
+  animation-delay: 0.6s;
 }
 
 @keyframes sb-float {
@@ -567,7 +565,7 @@ textarea {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
   }
 }
 
@@ -575,7 +573,7 @@ textarea {
 .sb-scroll-cue {
   position: absolute;
   left: 50%;
-  bottom: 72px;
+  bottom: 84px;
   transform: translateX(-50%);
   z-index: 5;
   display: flex;
@@ -583,10 +581,11 @@ textarea {
   align-items: center;
   gap: 6px;
   text-decoration: none;
-  color: var(--ink-soft);
+  color: #ffffff;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .sb-scroll-circle {
@@ -803,7 +802,7 @@ textarea {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   padding-bottom: 14px;
 }
 
@@ -815,13 +814,13 @@ textarea {
 }
 
 .sb-meadow-pedestal {
-  width: 296px;
+  width: 320px;
   height: 24px;
   margin-top: -12px;
   background: linear-gradient(90deg, #5ca62b 0%, #80cb49 50%, #5ca62b 100%);
   border-radius: 999px;
   z-index: 1;
-  box-shadow: 0 10px 20px rgba(92, 166, 43, 0.2);
+  box-shadow: 0 10px 20px rgba(92, 166, 43, 0.22);
 }
 
 .sb-golden-phone {
@@ -846,9 +845,13 @@ textarea {
   gap: 10px;
 }
 
-.sb-side-illustration {
+.sb-side-character {
   position: relative;
-  z-index: 2;
+  z-index: 4;
+  width: 176px;
+  height: 176px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
   flex-shrink: 0;
 }
 
@@ -887,48 +890,56 @@ textarea {
   margin-top: 4px;
 }
 
-/* 5. Subtle Hidden Sky & Meadow Closing CTA + Footer */
+/* 5. Full-Saturation Panoramic Sky & Meadow Closing CTA + Footer */
 .sb-closing-meadow {
   position: relative;
-  min-height: 440px;
-  background: linear-gradient(180deg, #eff8fd 0%, #f4f8f2 60%, #e4f1de 100%);
+  min-height: 510px;
+  background: linear-gradient(180deg, #38b0e6 0%, #94ddfb 52%, #68b836 53%, #468a1e 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
 }
 
+.sb-closing-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .sb-closing-cta-box {
   position: relative;
   z-index: 2;
   text-align: center;
-  max-width: 600px;
+  max-width: 560px;
   margin: 0 auto;
   padding: 68px 20px 44px;
 }
 
 .sb-closing-cta-box h2 {
-  font-size: clamp(1.85rem, 3.3vw, 2.45rem);
+  font-size: clamp(1.85rem, 3.3vw, 2.5rem);
   font-weight: 900;
-  color: var(--ink);
+  color: #132530;
   margin-bottom: 12px;
 }
 
 .sb-closing-cta-box p {
   margin: 0 auto 24px;
-  max-width: 480px;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--muted);
+  max-width: 470px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #18303d;
 }
 
 .sb-footer-bar {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(24, 58, 14, 0.56);
   backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(30, 43, 51, 0.08);
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.94);
   padding: 18px 0;
 }
 
@@ -1179,27 +1190,9 @@ textarea {
     align-items: center;
     gap: 12px;
   }
-  .sb-side-illustration {
-    width: 136px;
-    height: 136px;
-  }
-  .sb-hero-corner-art {
-    width: 64px;
-    height: 64px;
-    top: -18px;
-    right: 4px;
-  }
-  .sb-hero-preview-stage {
-    padding: 22px 0 26px;
-  }
-  .sb-hero-preview-card {
-    padding: 14px;
-  }
-  .sb-bubble-1 {
-    left: 2px;
-  }
-  .sb-bubble-2 {
-    right: 2px;
+  .sb-side-character {
+    width: 140px;
+    height: 140px;
   }
   .sb-golden-phone {
     width: 246px;
